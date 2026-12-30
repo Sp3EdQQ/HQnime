@@ -2,9 +2,9 @@ using System.Collections.ObjectModel;
 using System.IO;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using Ostrzej.Engine;
+using HQnime.Engine;
 
-namespace Ostrzej;
+namespace HQnime;
 
 /// <summary>Zdjęcie z pliku: piksele, profil kolorów i liczba klatek (animacje mają ich więcej).</summary>
 internal sealed record LoadedImage(Picture Picture, ReadOnlyCollection<ColorContext>? Profile, int Frames);

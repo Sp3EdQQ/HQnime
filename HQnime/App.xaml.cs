@@ -1,15 +1,15 @@
 using System.IO;
 using System.Windows;
 using System.Windows.Interop;
-using Ostrzej.Engine;
-using Ostrzej.UI;
+using HQnime.Engine;
+using HQnime.UI;
 using Forms = System.Windows.Forms;
 
-namespace Ostrzej;
+namespace HQnime;
 
 public partial class App : System.Windows.Application
 {
-    private const string InstanceName = "Ostrzej-5b1f0c1e";
+    private const string InstanceName = "HQnime-5b1f0c1e";
 
     private UpscaleEngine? _engine;
     private MainWindow? _window;
@@ -74,12 +74,12 @@ public partial class App : System.Windows.Application
         using var icon = GetResourceStream(new Uri("/ikona.ico", UriKind.Relative)).Stream;
         _tray = new Forms.NotifyIcon
         {
-            Icon = new System.Drawing.Icon(icon, Forms.SystemInformation.SmallIconSize), Text = "Ostrzej", Visible = true,
+            Icon = new System.Drawing.Icon(icon, Forms.SystemInformation.SmallIconSize), Text = "HQnime", Visible = true,
             ContextMenuStrip = new Forms.ContextMenuStrip(),
         };
         _tray.ContextMenuStrip.Items.Add("Pokaż okno", null, (_, _) => ShowWindow());
         _tray.ContextMenuStrip.Items.Add("Powiększ zdjęcie…", null, (_, _) => ShowPhotos());
-        _tray.ContextMenuStrip.Items.Add("Zakończ Ostrzej", null, (_, _) => Quit());
+        _tray.ContextMenuStrip.Items.Add("Zakończ HQnime", null, (_, _) => Quit());
         _tray.MouseClick += (_, a) => { if (a.Button == Forms.MouseButtons.Left) ShowWindow(); };
 
         bool told = false;
@@ -87,7 +87,7 @@ public partial class App : System.Windows.Application
         {
             if (told) return;
             told = true;
-            _tray.ShowBalloonTip(4000, "Ostrzej działa dalej", "Czeka na film w zasobniku obok zegara.", Forms.ToolTipIcon.None);
+            _tray.ShowBalloonTip(4000, "HQnime działa dalej", "Czeka na film w zasobniku obok zegara.", Forms.ToolTipIcon.None);
         };
     }
 

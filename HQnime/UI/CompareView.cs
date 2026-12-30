@@ -4,7 +4,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
-namespace Ostrzej.UI;
+namespace HQnime.UI;
 
 /// <summary>Podgląd zdjęcia z przesuwaną linią: po lewej oryginał, po prawej wynik. Kółko przybliża, przeciąganie przesuwa.</summary>
 public sealed class CompareView : FrameworkElement

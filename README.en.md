@@ -26,7 +26,7 @@ The app itself is in Polish, so the steps below give each button's Polish name w
 
 ## How to install
 
-1. Download **Ostrzej.exe** from the [latest release](https://github.com/Sp3EdQQ/Ostrzej/releases/latest). That is the app's former name, and its file and window still use it.
+1. Download **HQnime.exe** from the [latest release](https://github.com/Sp3EdQQ/HQnime/releases/latest).
 2. Move the file to a folder of its own, such as `Documents\HQnime`. The app keeps its settings there.
 3. Run it. If Windows shows a warning, click **More info**, then **Run anyway**. It appears because the app has no paid signature.
 
@@ -49,13 +49,13 @@ To enlarge a photo, click **Powiększ zdjęcie…** (Enlarge a photo). Drop a fi
 - **Nothing changes:** check that the video is full screen, then press **Ctrl + Shift + F10**. This also turns the app on in a player it doesn't recognize.
 - **The app says the video is protected:** some services, such as Netflix, may block access to the picture. You then see the original.
 - **The picture stayed on the other monitor:** leave full screen and turn it on again on the right monitor.
-- **Something doesn't work:** [describe the problem](https://github.com/Sp3EdQQ/Ostrzej/issues) and attach `dziennik.txt` from the app's folder.
-- **Updating:** right-click the icon next to the clock, choose **Zakończ Ostrzej** (Quit) and replace the exe. Your settings stay.
-- **Removing:** untick **Uruchamiaj razem z Windowsem** (Start with Windows), choose **Zakończ Ostrzej** (Quit) and delete the app's folder.
+- **Something doesn't work:** [describe the problem](https://github.com/Sp3EdQQ/HQnime/issues) and attach `dziennik.txt` from the app's folder.
+- **Updating:** right-click the icon next to the clock, choose **Zakończ HQnime** (Quit) and replace the exe. Your settings stay.
+- **Removing:** untick **Uruchamiaj razem z Windowsem** (Start with Windows), choose **Zakończ HQnime** (Quit) and delete the app's folder.
 
 ## Technology
 
-The app is written in C# on .NET 10, with a WPF window. It reads the video window through Windows.Graphics.Capture and processes it on the graphics card with Direct3D 11. The lines are restored by the [Anime4K](https://github.com/bloc97/Anime4K) neural networks (© 2019–2021 bloc97, [MIT license](Ostrzej/Shaders/LICENSE-Anime4K.txt)). It is a single exe that never connects to the internet.
+The app is written in C# on .NET 10, with a WPF window. It reads the video window through Windows.Graphics.Capture and processes it on the graphics card with Direct3D 11. The lines are restored by the [Anime4K](https://github.com/bloc97/Anime4K) neural networks (© 2019–2021 bloc97, [MIT license](HQnime/Shaders/LICENSE-Anime4K.txt)). It is a single exe that never connects to the internet.
 
 ### It undoes the blur first, then enlarges
 
@@ -81,10 +81,10 @@ The improved video appears on an overlay that lets clicks through. The player un
 
 ### Building from source
 
-You need the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0). In the `Ostrzej` folder:
+You need the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0). In the `HQnime` folder:
 
 ```powershell
-dotnet publish -c Release --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o ../Ostrzej-gotowy
+dotnet publish -c Release --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o ../HQnime-gotowy
 ```
 
-The finished `Ostrzej.exe` (about 70 MB) appears in `Ostrzej-gotowy`.
+The finished `HQnime.exe` (about 70 MB) appears in `HQnime-gotowy`.

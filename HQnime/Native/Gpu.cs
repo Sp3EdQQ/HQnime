@@ -3,7 +3,7 @@ using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace Ostrzej.Native;
+namespace HQnime.Native;
 
 internal enum Fmt : uint
 {

@@ -3,10 +3,10 @@ using System.Globalization;
 using System.IO;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using Ostrzej.Engine;
-using Ostrzej.Native;
+using HQnime.Engine;
+using HQnime.Native;
 
-namespace Ostrzej;
+namespace HQnime;
 
 /// <summary>Tryb testowy: przepuszcza pliki PNG przez ten sam tor obrazu co film i mierzy czas karty.</summary>
 internal static unsafe class Cli

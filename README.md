@@ -24,7 +24,7 @@ Przeglądarka tylko rozciąga film na cały ekran i przez to go rozmywa. Ten pro
 
 ## Jak zainstalować
 
-1. Pobierz **Ostrzej.exe** z [najnowszego wydania](https://github.com/Sp3EdQQ/Ostrzej/releases/latest). Tak nazywał się wcześniej ten program i tak nadal nazywa się jego plik i okno.
+1. Pobierz **HQnime.exe** z [najnowszego wydania](https://github.com/Sp3EdQQ/HQnime/releases/latest).
 2. Przenieś plik do osobnego folderu, na przykład `Dokumenty\HQnime`. Program trzyma w nim swoje ustawienia.
 3. Uruchom go. Jeśli Windows pokaże ostrzeżenie, kliknij **Więcej informacji**, a potem **Uruchom mimo to**. Pojawia się, bo program nie ma płatnego podpisu.
 
@@ -47,13 +47,13 @@ Zdjęcie powiększysz przyciskiem **Powiększ zdjęcie…**. Upuść plik w okni
 - **Nic się nie zmienia:** sprawdź, czy film jest na pełnym ekranie, i naciśnij **Ctrl + Shift + F10**. Tak włączysz program także w odtwarzaczu, którego sam nie rozpoznaje.
 - **Program pisze, że film jest chroniony:** niektóre serwisy, na przykład Netflix, mogą blokować dostęp do obrazu. Oglądasz wtedy oryginał.
 - **Obraz został na drugim monitorze:** wyjdź z pełnego ekranu i włącz go ponownie na właściwym monitorze.
-- **Coś nie działa:** [opisz problem](https://github.com/Sp3EdQQ/Ostrzej/issues) i dołącz plik `dziennik.txt` z folderu programu.
-- **Aktualizacja:** kliknij ikonę przy zegarze prawym przyciskiem myszy, wybierz **Zakończ Ostrzej** i podmień plik exe. Ustawienia zostają.
-- **Usuwanie:** odznacz **Uruchamiaj razem z Windowsem**, wybierz **Zakończ Ostrzej** i usuń folder programu.
+- **Coś nie działa:** [opisz problem](https://github.com/Sp3EdQQ/HQnime/issues) i dołącz plik `dziennik.txt` z folderu programu.
+- **Aktualizacja:** kliknij ikonę przy zegarze prawym przyciskiem myszy, wybierz **Zakończ HQnime** i podmień plik exe. Ustawienia zostają.
+- **Usuwanie:** odznacz **Uruchamiaj razem z Windowsem**, wybierz **Zakończ HQnime** i usuń folder programu.
 
 ## Technologia
 
-Program jest napisany w C# na .NET 10, z oknem w WPF. Obraz z okna filmu pobiera przez Windows.Graphics.Capture, a liczy go karta graficzna przez Direct3D 11. Linie odtwarzają sieci neuronowe [Anime4K](https://github.com/bloc97/Anime4K) (© 2019–2021 bloc97, [licencja MIT](Ostrzej/Shaders/LICENSE-Anime4K.txt)). To jeden plik exe, który nie łączy się z internetem.
+Program jest napisany w C# na .NET 10, z oknem w WPF. Obraz z okna filmu pobiera przez Windows.Graphics.Capture, a liczy go karta graficzna przez Direct3D 11. Linie odtwarzają sieci neuronowe [Anime4K](https://github.com/bloc97/Anime4K) (© 2019–2021 bloc97, [licencja MIT](HQnime/Shaders/LICENSE-Anime4K.txt)). To jeden plik exe, który nie łączy się z internetem.
 
 ### Najpierw cofa rozmycie, potem powiększa
 
@@ -79,10 +79,10 @@ Poprawiony film pojawia się na nakładce, która przepuszcza kliknięcia. Odtwa
 
 ### Budowanie ze źródeł
 
-Potrzebny jest [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0). W folderze `Ostrzej`:
+Potrzebny jest [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0). W folderze `HQnime`:
 
 ```powershell
-dotnet publish -c Release --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o ../Ostrzej-gotowy
+dotnet publish -c Release --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o ../HQnime-gotowy
 ```
 
-Gotowy plik `Ostrzej.exe` (około 70 MB) pojawi się w `Ostrzej-gotowy`.
+Gotowy plik `HQnime.exe` (około 70 MB) pojawi się w `HQnime-gotowy`.

@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
-using Ostrzej.Native;
+using HQnime.Native;
 
-namespace Ostrzej.Engine;
+namespace HQnime.Engine;
 
 /// <summary>Niewidoczne dla myszy okno leżące dokładnie nad filmem, na którym rysujemy poprawiony obraz.</summary>
 internal sealed unsafe class Overlay : IDisposable
@@ -75,7 +75,7 @@ internal sealed unsafe class Overlay : IDisposable
             // Nazwa klasy musi żyć tak długo jak program.
             var wc = new Win32.WndClass
             {
-                Size = (uint)sizeof(Win32.WndClass), Proc = (nint)proc, Instance = inst, Name = Marshal.StringToHGlobalUni("OstrzejOverlay"),
+                Size = (uint)sizeof(Win32.WndClass), Proc = (nint)proc, Instance = inst, Name = Marshal.StringToHGlobalUni("HQnimeOverlay"),
             };
             Win32.RegisterClassEx(&wc);
             _registered = true;
@@ -83,7 +83,7 @@ internal sealed unsafe class Overlay : IDisposable
         // LAYERED + TRANSPARENT + TOOLWINDOW: mysz przechodzi na wylot, a Chrome nie uznaje się za zasłonięte
         // (zasłonięta przeglądarka przestaje rysować film).
         const uint ex = 0x80000 | 0x20 | 0x80 | 0x08000000;
-        Hwnd = Win32.CreateWindowEx(ex, "OstrzejOverlay", "Ostrzej – nakładka", 0x80000000, area.Left, area.Top, area.W, area.H, 0, 0, inst, 0);
+        Hwnd = Win32.CreateWindowEx(ex, "HQnimeOverlay", "HQnime – nakładka", 0x80000000, area.Left, area.Top, area.W, area.H, 0, 0, inst, 0);
         if (Hwnd == 0) throw new InvalidOperationException("Nie udało się utworzyć nakładki.");
         Win32.SetLayeredWindowAttributes(Hwnd, 0, 255, 2);
         int off = 1;

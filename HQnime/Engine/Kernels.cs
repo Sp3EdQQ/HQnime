@@ -1,4 +1,4 @@
-namespace Ostrzej.Engine;
+namespace HQnime.Engine;
 
 /// <summary>Filtr, którym przeglądarka albo odtwarzacz rozciągnęły film do rozmiaru ekranu.</summary>
 public enum Kernel { Bilinear, CatmullRom, Mitchell, Lanczos3 }

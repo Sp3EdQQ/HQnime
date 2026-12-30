@@ -1,4 +1,4 @@
-namespace Ostrzej.Engine;
+namespace HQnime.Engine;
 
 /// <summary>Wynik wykrywania: rozdzielczość filmu, jego położenie na ekranie i filtr, którym go rozciągnięto.</summary>
 public sealed record Detected(int Width, int Height, Kernel Kernel, double Scale, double ShiftY, double Confidence)

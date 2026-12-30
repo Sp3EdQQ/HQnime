@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace Ostrzej.Native;
+namespace HQnime.Native;
 
 /// <summary>Minimalne wywołania COM przez tablicę metod (bez bibliotek zewnętrznych).</summary>
 internal static unsafe class Com

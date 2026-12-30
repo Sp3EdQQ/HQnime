@@ -1,7 +1,7 @@
 using System.Globalization;
-using Ostrzej.Native;
+using HQnime.Native;
 
-namespace Ostrzej.Engine;
+namespace HQnime.Engine;
 
 public enum Mode { Anime, AnimeSoft, AnimeDenoise, Nvidia, NoAi }
 public enum Quality { Fast, High, Max }

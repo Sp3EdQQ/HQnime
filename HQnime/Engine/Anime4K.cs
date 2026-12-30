@@ -4,7 +4,7 @@ using System.Reflection;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace Ostrzej.Engine;
+namespace HQnime.Engine;
 
 /// <summary>Jedna warstwa sieci neuronowej: co czyta, co zapisuje i kod HLSL.</summary>
 internal sealed record NetPass(string Name, string[] Inputs, string Output, int Scale, string Hlsl);

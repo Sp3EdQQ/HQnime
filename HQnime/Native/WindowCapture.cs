@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace Ostrzej.Native;
+namespace HQnime.Native;
 
 /// <summary>Przechwytuje jedno okno przez Windows.Graphics.Capture (bez nakładki programu i bez kursora).</summary>
 internal sealed unsafe class WindowCapture : IDisposable

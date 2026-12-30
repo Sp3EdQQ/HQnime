@@ -11,8 +11,8 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>ikona.ico</ApplicationIcon>
-    <AssemblyName>Ostrzej</AssemblyName>
-    <RootNamespace>Ostrzej</RootNamespace>
+    <AssemblyName>HQnime</AssemblyName>
+    <RootNamespace>HQnime</RootNamespace>
     <Version>1.1.0</Version>
     <TieredPGO>true</TieredPGO>
     <SatelliteResourceLanguages>pl</SatelliteResourceLanguages>

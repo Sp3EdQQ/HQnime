@@ -1,6 +1,6 @@
-using Ostrzej.Native;
+using HQnime.Native;
 
-namespace Ostrzej.Engine;
+namespace HQnime.Engine;
 
 public enum ImageKind { Clean, Compressed, Blurry, NoAi }
 

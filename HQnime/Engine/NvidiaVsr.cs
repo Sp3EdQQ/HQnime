@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
-using Ostrzej.Native;
+using HQnime.Native;
 
-namespace Ostrzej.Engine;
+namespace HQnime.Engine;
 
 /// <summary>
 /// NVIDIA RTX Video Super Resolution: sieć neuronowa wbudowana w sterownik. Włączamy ją tak samo jak Chrome,

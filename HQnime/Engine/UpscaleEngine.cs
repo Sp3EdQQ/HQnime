@@ -1,7 +1,7 @@
 using System.Diagnostics;
-using Ostrzej.Native;
+using HQnime.Native;
 
-namespace Ostrzej.Engine;
+namespace HQnime.Engine;
 
 public enum EngineState { Starting, Waiting, Paused, Preparing, Running, Protected, Error }
 
@@ -52,7 +52,7 @@ internal sealed unsafe class UpscaleEngine(Settings settings) : IDisposable
 
     public void Start()
     {
-        _worker = new Thread(Run) { IsBackground = true, Name = "Ostrzej", Priority = ThreadPriority.AboveNormal };
+        _worker = new Thread(Run) { IsBackground = true, Name = "HQnime", Priority = ThreadPriority.AboveNormal };
         _worker.SetApartmentState(ApartmentState.MTA);
         _worker.Start();
     }

@@ -1,4 +1,4 @@
-# Ostrzej
+# HQnime
 
 Wyostrza i powiększa filmy do rozdzielczości monitora na żywo, w każdej przeglądarce i odtwarzaczu. Powiększa też zdjęcia.
 
@@ -12,7 +12,7 @@ Przycisk „Uruchom mimo to” pojawia się po kliknięciu „Więcej informacji
 
 ## Jak używać
 
-1. Uruchom `Ostrzej.exe`. Za pierwszym razem przez kilka sekund przygotowuje sieć neuronową.
+1. Uruchom `HQnime.exe`. Za pierwszym razem przez kilka sekund przygotowuje sieć neuronową.
 2. Włącz film na pełnym ekranie. Program sam go wykryje i rozpozna rozdzielczość.
 3. Zamknięcie okna chowa program do zasobnika obok zegara. Kończysz go prawym przyciskiem na ikonie.
 
@@ -24,7 +24,7 @@ Przycisk „Uruchom mimo to” pojawia się po kliknięciu „Więcej informacji
 
 ## Zdjęcia
 
-1. Kliknij „Powiększ zdjęcie…” w oknie programu albo przeciągnij plik na ikonę `Ostrzej.exe`.
+1. Kliknij „Powiększ zdjęcie…” w oknie programu albo przeciągnij plik na ikonę `HQnime.exe`.
 2. Wybierz powiększenie 2× lub 4× i to, jakie jest zdjęcie. Wynik zmienia się od razu.
 3. Przybliż kółkiem myszy i przesuń żółtą linię, żeby porównać. Potem zapisz jako PNG lub JPEG.
 
@@ -53,7 +53,7 @@ może się rozmazać. Wynik zapisuje się jako nowy plik i nie są do niego prze
 
 ## Pliki obok programu
 
-- `ustawienia.json`: ustawienia i lista programów (`Programs`), przy których Ostrzej włącza się sam.
+- `ustawienia.json`: ustawienia i lista programów (`Programs`), przy których HQnime włącza się sam.
 - `dziennik.txt`: co program wykrył. Przydaje się, gdy coś nie działa.
 - `cache`: przygotowana sieć. Można usunąć, odtworzy się sama.
 

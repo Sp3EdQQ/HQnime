@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace Ostrzej.Native;
+namespace HQnime.Native;
 
 [StructLayout(LayoutKind.Sequential)]
 internal struct Rect

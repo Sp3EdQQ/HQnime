@@ -9,9 +9,9 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using Microsoft.Win32;
-using Ostrzej.Engine;
+using HQnime.Engine;
 
-namespace Ostrzej.UI;
+namespace HQnime.UI;
 
 /// <summary>Powiększanie pojedynczego zdjęcia: wczytaj, porównaj, zapisz.</summary>
 public partial class PhotoWindow : Window
@@ -104,7 +104,7 @@ public partial class PhotoWindow : Window
         _before = ImageFile.ToBitmap(picture);
         Pusto.Visibility = Visibility.Collapsed;
         Podglad.Visibility = Visibility.Visible;
-        Title = path == null ? "Ostrzej: zdjęcia" : $"{Path.GetFileName(path)} – Ostrzej";
+        Title = path == null ? "HQnime: zdjęcia" : $"{Path.GetFileName(path)} – HQnime";
         if (Zoom == 4 && !ImageUpscaler.Fits(picture.W, picture.H, 4))
         {
             _loading = true; // to wymusza rozmiar zdjęcia, więc nie zapisujemy tego jako wyboru użytkownika

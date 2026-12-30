@@ -1,9 +1,9 @@
 using System.IO;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Ostrzej.Engine;
+using HQnime.Engine;
 
-namespace Ostrzej;
+namespace HQnime;
 
 /// <summary>Ustawienia zapisywane obok programu w pliku ustawienia.json.</summary>
 public sealed class Settings

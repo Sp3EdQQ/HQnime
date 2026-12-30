@@ -4,10 +4,10 @@ using System.Windows.Controls;
 using System.Windows.Interop;
 using System.Windows.Media;
 using Microsoft.Win32;
-using Ostrzej.Engine;
-using Ostrzej.Native;
+using HQnime.Engine;
+using HQnime.Native;
 
-namespace Ostrzej.UI;
+namespace HQnime.UI;
 
 public partial class MainWindow : Window
 {
@@ -172,13 +172,13 @@ public partial class MainWindow : Window
     private static bool AutostartEnabled()
     {
         using RegistryKey? k = Registry.CurrentUser.OpenSubKey(RunKey);
-        return k?.GetValue("Ostrzej") is string v && v.Contains(Environment.ProcessPath!, StringComparison.OrdinalIgnoreCase);
+        return k?.GetValue("HQnime") is string v && v.Contains(Environment.ProcessPath!, StringComparison.OrdinalIgnoreCase);
     }
 
     private static void SetAutostart(bool on)
     {
         using RegistryKey k = Registry.CurrentUser.CreateSubKey(RunKey);
-        if (on) k.SetValue("Ostrzej", $"\"{Environment.ProcessPath}\" --w-tle");
-        else k.DeleteValue("Ostrzej", false);
+        if (on) k.SetValue("HQnime", $"\"{Environment.ProcessPath}\" --w-tle");
+        else k.DeleteValue("HQnime", false);
     }
 }

@@ -1,6 +1,6 @@
 using System.IO;
 
-namespace Ostrzej;
+namespace HQnime;
 
 /// <summary>Krótki dziennik obok programu (dziennik.txt), zaczynany od nowa przy każdym starcie.</summary>
 internal static class Log
