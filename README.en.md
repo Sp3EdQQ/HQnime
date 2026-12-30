@@ -2,9 +2,11 @@
 
 <a href="README.md"><img src="zrzuty/jezyk/pl.svg" alt="Polski" height="34"></a> <a href="README.en.md"><img src="zrzuty/jezyk/en-wybrany.svg" alt="English (selected)" height="34"></a>
 
-![The app window with an anime-style picture: blurry to the left of the yellow line, sharp to the right](zrzuty/okno.png)
+![Two app windows with frames from the anime Bleach and Naruto: blurry to the left of the yellow line, sharp to the right](zrzuty/okno.png)
 
-The quality of this picture was lowered on purpose: it was shrunk to 480p and heavily compressed, like an old video from the internet. The left side shows that poor version, the right side shows what the app made of it.
+The quality of these frames was lowered on purpose: they were shrunk to 480p and heavily compressed, like an old video from the internet. The left side shows that poor version, the right side shows what the app made of it. The top frame is 4:3, as in older anime.
+
+The frames come from the anime "Bleach" and "Naruto Shippuden" and belong to their owners. They are here only to show how the app works.
 
 ## Contents
 
