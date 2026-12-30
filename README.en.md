@@ -2,11 +2,11 @@
 
 <a href="README.md"><img src="zrzuty/jezyk/pl.svg" alt="Polski" height="34"></a> <a href="README.en.md"><img src="zrzuty/jezyk/en-wybrany.svg" alt="English (selected)" height="34"></a>
 
-![Frames from the anime Naruto and Bleach: the browser picture to the left of the yellow line, the app to the right. Next to them, the app window with the Anime mode](zrzuty/okno.png)
+![Frames from the anime Haikyuu!! and Bleach: the browser picture to the left of the yellow line, the app to the right. Next to them, the app window with the Anime mode](zrzuty/okno.png)
 
-This is how a 1080p (FHD) video looks on a 2560×1440 (2K) monitor in the **Anime** mode. The left side is stretched the way a browser does it, the right side is the same picture with the app. The large frame is 16:9 and the smaller one is 4:3, as in older anime. These are parts of the screen, not whole frames.
+This is how video looks on a 2560×1440 (2K) monitor in the **Anime** mode. The left side is stretched the way a browser does it, the right side is the same picture with the app. The large frame is a 720p (HD) video in 16:9, and the smaller one is 1080p (FHD) in 4:3, as in older anime. These are parts of the screen, not whole frames.
 
-The frames come from the anime "Bleach" and "Naruto Shippuden" and belong to their owners. They are here only to show how the app works.
+The frames come from the anime "Haikyuu!!" and "Bleach" and belong to their owners. They are here only to show how the app works.
 
 ## Contents
 

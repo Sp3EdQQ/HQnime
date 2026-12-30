@@ -2,11 +2,11 @@
 
 <a href="README.md"><img src="zrzuty/jezyk/pl-wybrany.svg" alt="Polski (wybrany)" height="34"></a> <a href="README.en.md"><img src="zrzuty/jezyk/en.svg" alt="English" height="34"></a>
 
-![Kadry z anime Naruto i Bleach: po lewej stronie żółtej linii obraz z przeglądarki, po prawej z programem. Obok okno programu z trybem Anime](zrzuty/okno.png)
+![Kadry z anime Haikyuu!! i Bleach: po lewej stronie żółtej linii obraz z przeglądarki, po prawej z programem. Obok okno programu z trybem Anime](zrzuty/okno.png)
 
-Tak film 1080p (FHD) wygląda na monitorze 2560×1440 (2K) w trybie **Anime**. Po lewej widać obraz rozciągnięty jak w przeglądarce, po prawej ten sam obraz z programem. Duży kadr ma proporcje 16:9, a mniejszy 4:3, jak w starszych anime. To fragmenty ekranu, a nie całe kadry.
+Tak film wygląda na monitorze 2560×1440 (2K) w trybie **Anime**. Po lewej widać obraz rozciągnięty jak w przeglądarce, po prawej ten sam obraz z programem. Duży kadr to film 720p (HD) o proporcjach 16:9, a mniejszy 1080p (FHD) o proporcjach 4:3, jak w starszych anime. To fragmenty ekranu, a nie całe kadry.
 
-Kadry pochodzą z anime „Bleach” i „Naruto Shippuden” i należą do ich właścicieli. Służą tylko do pokazania działania programu.
+Kadry pochodzą z anime „Haikyuu!!” i „Bleach” i należą do ich właścicieli. Służą tylko do pokazania działania programu.
 
 ## Spis treści
 
