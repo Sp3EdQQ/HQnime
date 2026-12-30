@@ -1,6 +1,6 @@
 # Ostrzej
 
-Wyostrza i powiększa filmy do rozdzielczości monitora na żywo, w każdej przeglądarce i odtwarzaczu.
+Wyostrza i powiększa filmy do rozdzielczości monitora na żywo, w każdej przeglądarce i odtwarzaczu. Powiększa też zdjęcia.
 
 ## Wymagania
 
@@ -21,6 +21,22 @@ Przycisk „Uruchom mimo to” pojawia się po kliknięciu „Więcej informacji
 | Ctrl + Shift + F10 | Włącz lub wyłącz (działa też w programach spoza listy) |
 | Ctrl + Shift + F11 | Porównaj: po lewej oryginał, po prawej wynik |
 | Ctrl + Shift + F12 | Następny rodzaj obrazu |
+
+## Zdjęcia
+
+1. Kliknij „Powiększ zdjęcie…” w oknie programu albo przeciągnij plik na ikonę `Ostrzej.exe`.
+2. Wybierz powiększenie 2× lub 4× i to, jakie jest zdjęcie. Wynik zmienia się od razu.
+3. Przybliż kółkiem myszy i przesuń żółtą linię, żeby porównać. Potem zapisz jako PNG lub JPEG.
+
+| Jakie jest zdjęcie | Kiedy wybrać |
+| --- | --- |
+| Wyraźne | Czyste rysunki, zrzuty ekranu i ostre zdjęcia |
+| Z kompresją lub szumem | Zdjęcia z internetu i komunikatorów |
+| Rozmyte | Miękkie kadry z anime |
+| Bez sieci neuronowej | Gdy liście, włosy lub skóra wyglądają jak namalowane |
+
+Sieć uczyła się na anime, więc najlepiej wychodzą rysunki. Prawdziwe zdjęcia wyglądają dobrze przy 2×, a przy 4× drobna faktura
+może się rozmazać. Wynik zapisuje się jako nowy plik i nie są do niego przepisywane data i miejsce wykonania.
 
 ## Jak to działa
 

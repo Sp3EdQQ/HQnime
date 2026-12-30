@@ -41,6 +41,8 @@
             </Grid>
         </Border>
 
+        <Button x:Name="Zdjecia" Margin="0,12,0,0" Content="Powiększ zdjęcie…" />
+
         <TextBlock Style="{StaticResource Naglowek}" Text="Rodzaj obrazu" />
         <ComboBox x:Name="Tryb" HorizontalAlignment="Stretch" AutomationProperties.Name="Rodzaj obrazu" />
         <TextBlock x:Name="TrybOpis" Style="{StaticResource Opis}" Margin="0,6,0,0" MinHeight="36" />

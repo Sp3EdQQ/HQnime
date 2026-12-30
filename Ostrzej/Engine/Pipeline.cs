@@ -35,14 +35,37 @@ internal sealed unsafe class Pipeline : IDisposable
     /// <summary>Wybrano tryb NVIDIA, ale sterownik go nie wykonuje.</summary>
     public bool RtxOff { get; private set; }
 
-    public Pipeline(Gpu gpu, PipelineConfig cfg)
+    /// <summary>Tor filmu: obraz z ekranu wraca na ekran.</summary>
+    public Pipeline(Gpu gpu, PipelineConfig cfg) : this(gpu, cfg, p => p.Build()) { }
+
+    /// <summary>
+    /// Tor zdjęcia. Zdjęcie ma od razu swoje prawdziwe piksele, więc nie ma czego cofać ani dopasowywać do ekranu.
+    /// Bez podanych sieci powiększa zwykłym filtrem.
+    /// </summary>
+    public Pipeline(Gpu gpu, int w, int h, int zoom, string[] networks)
+        : this(gpu, new PipelineConfig(w, h, 1, 0, Kernel.Lanczos3, Mode.NoAi, Quality.Max), p => p.BuildImage(zoom, networks)) { }
+
+    private Pipeline(Gpu gpu, PipelineConfig cfg, Action<Pipeline> build)
     {
         _gpu = gpu;
         Config = cfg;
         Input = Own(gpu.CreateTex(cfg.ScreenW, cfg.ScreenH, Fmt.Bgra8, Bind.Srv | Bind.Rtv));
         _current = Input;
-        try { Build(); }
+        try { build(this); }
         catch { Dispose(); throw; }
+    }
+
+    private void BuildImage(int zoom, string[] networks)
+    {
+        if (networks.Length == 0)
+        {
+            Scale(Kernels.Resample(Axis.Full(Input.W * zoom, Input.W), 1, Kernel.Lanczos3),
+                  Kernels.Resample(Axis.Full(Input.H * zoom, Input.H), 1, Kernel.Lanczos3));
+            return;
+        }
+        Tex peak = Highlights(_current);
+        foreach (string name in networks) Network(name);
+        ClampHighlights(peak);
     }
 
     public static string NetSize(Quality q) => q switch { Quality.Fast => "M", Quality.High => "VL", _ => "UL" };

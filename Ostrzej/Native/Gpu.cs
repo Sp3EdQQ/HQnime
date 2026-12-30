@@ -324,14 +324,14 @@ internal sealed unsafe class Gpu : IDisposable
     }
 
     /// <summary>Odczytuje piksele 8-bitowe. Zwraca null, jeśli GPU jeszcze nie skończyło (gdy wait = false).</summary>
-    public byte[]? Read(Tex staging, bool wait)
+    public byte[]? Read(Tex staging, bool wait, byte[]? into = null)
     {
         Mapped m;
         int hr = ((delegate* unmanaged[Stdcall]<void*, void*, uint, uint, uint, Mapped*, int>)Com.Slot(Ctx, 14))
             (Ctx, staging.Ptr, 0, 1, wait ? 0u : 0x100000u, &m);
         if (!wait && hr == unchecked((int)0x887A000A)) return null;
         Com.Check(hr, "Map");
-        var data = new byte[staging.W * staging.H * 4];
+        byte[] data = into ?? new byte[staging.W * staging.H * 4];
         for (int y = 0; y < staging.H; y++)
             new ReadOnlySpan<byte>((byte*)m.Data + y * m.RowPitch, staging.W * 4).CopyTo(data.AsSpan(y * staging.W * 4));
         ((delegate* unmanaged[Stdcall]<void*, void*, uint, void>)Com.Slot(Ctx, 15))(Ctx, staging.Ptr, 0);

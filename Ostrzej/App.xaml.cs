@@ -1,3 +1,4 @@
+using System.IO;
 using System.Windows;
 using System.Windows.Interop;
 using Ostrzej.Engine;
@@ -12,6 +13,8 @@ public partial class App : System.Windows.Application
 
     private UpscaleEngine? _engine;
     private MainWindow? _window;
+    private PhotoWindow? _photos;
+    private Settings? _settings;
     private Forms.NotifyIcon? _tray;
     private EventWaitHandle? _showSignal;
 
@@ -19,16 +22,27 @@ public partial class App : System.Windows.Application
     {
         base.OnStartup(e);
         bool background = e.Args.Contains("--w-tle");
+        // Zdjęcie przeciągnięte na ikonę programu: samo okno zdjęć, niezależnie od programu działającego w tle.
+        if (e.Args.Length > 0 && File.Exists(e.Args[0]))
+        {
+            Log.Continue();
+            _settings = Settings.Load();
+            ShowPhotos();
+            _photos!.Closed += (_, _) => Shutdown();
+            _photos.Open(e.Args[0]);
+            return;
+        }
         if (e.Args.Length > 0 && !background) { Shutdown(Cli.Run(e.Args)); return; }
 
         // Drugie uruchomienie tylko pokazuje okno już działającego programu.
         _showSignal = new EventWaitHandle(false, EventResetMode.AutoReset, InstanceName, out bool first);
         if (!first) { _showSignal.Set(); Shutdown(); return; }
 
-        Settings settings = Settings.Load();
+        Settings settings = _settings = Settings.Load();
         _engine = new UpscaleEngine(settings);
         _window = new MainWindow(settings, _engine);
         new WindowInteropHelper(_window).EnsureHandle(); // skróty działają także przy starcie w tle
+        _window.PhotosRequested += ShowPhotos;
         CreateTray();
         _engine.Start();
         if (!background) _window.Show();
@@ -43,6 +57,18 @@ public partial class App : System.Windows.Application
         _window.Activate();
     }
 
+    private void ShowPhotos()
+    {
+        if (_photos == null)
+        {
+            _photos = new PhotoWindow(_settings!);
+            _photos.Closed += (_, _) => _photos = null;
+            _photos.Show();
+        }
+        if (_photos.WindowState == WindowState.Minimized) _photos.WindowState = WindowState.Normal;
+        _photos.Activate();
+    }
+
     private void CreateTray()
     {
         using var icon = GetResourceStream(new Uri("/ikona.ico", UriKind.Relative)).Stream;
@@ -52,6 +78,7 @@ public partial class App : System.Windows.Application
             ContextMenuStrip = new Forms.ContextMenuStrip(),
         };
         _tray.ContextMenuStrip.Items.Add("Pokaż okno", null, (_, _) => ShowWindow());
+        _tray.ContextMenuStrip.Items.Add("Powiększ zdjęcie…", null, (_, _) => ShowPhotos());
         _tray.ContextMenuStrip.Items.Add("Zakończ Ostrzej", null, (_, _) => Quit());
         _tray.MouseClick += (_, a) => { if (a.Button == Forms.MouseButtons.Left) ShowWindow(); };
 

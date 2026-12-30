@@ -36,9 +36,12 @@ internal sealed unsafe class Overlay : IDisposable
             }
             // Delikatny szum o amplitudzie pół odcienia usuwa pasy na gradientach (np. niebo w anime).
             float n = frac(52.9829189 * frac(dot(pos.xy, float2(0.06711056, 0.00583715)))) - 0.5;
-            return float4(e + n / 255.0, 1);
+            return float4(Split < 0 ? e : e + n / 255.0, 1);
         }
         """;
+
+    /// <summary>Wartość podziału dla zdjęć: bez porównania i bez szumu, który tylko powiększałby plik.</summary>
+    public const float StillImage = -1;
 
     private static bool _registered;
 

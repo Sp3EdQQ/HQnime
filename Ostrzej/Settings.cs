@@ -14,6 +14,9 @@ public sealed class Settings
     public int Sharpen { get; set; } = 30;
     /// <summary>0 = wykrywaj automatycznie, inaczej wysokość filmu (np. 1080).</summary>
     public int SourceHeight { get; set; }
+    public ImageKind ImageKind { get; set; } = ImageKind.Clean;
+    public int ImageZoom { get; set; } = 2;
+    public int ImageSharpen { get; set; } = 30;
     public string[] Programs { get; set; } =
     [
         "chrome", "msedge", "firefox", "opera", "brave", "vivaldi", "zen", "librewolf",

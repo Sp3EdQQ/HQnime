@@ -35,6 +35,7 @@ public partial class MainWindow : Window
 
     internal bool ReallyClose { get; set; }
     internal event Action? HiddenToTray;
+    internal event Action? PhotosRequested;
 
     internal MainWindow(Settings settings, UpscaleEngine engine)
     {
@@ -55,6 +56,7 @@ public partial class MainWindow : Window
         Tryb.SelectionChanged += (_, _) => Change();
         Ostrosc.ValueChanged += (_, _) => Change();
         Auto.Click += (_, _) => Change();
+        Zdjecia.Click += (_, _) => PhotosRequested?.Invoke();
         Autostart.Click += (_, _) => SetAutostart(Autostart.IsChecked == true);
         foreach (RadioButton r in Jakosc.Children.OfType<RadioButton>().Concat(Zrodlo.Children.OfType<RadioButton>())) r.Click += (_, _) => Change();
         _loading = false;

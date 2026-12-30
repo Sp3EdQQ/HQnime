@@ -27,6 +27,7 @@ internal static unsafe class Cli
             {
                 case "--obraz": return Image(a);
                 case "--wykryj": return Detect(a);
+                case "--zdjecie": return Photo(a);
                 case "--zrzut": return Dump(a);
                 default: Console.WriteLine("Nieznane polecenie " + a[0]); return 2;
             }
@@ -74,6 +75,18 @@ internal static unsafe class Cli
         times.Sort();
         Console.WriteLine($"czas GPU na klatkę: mediana {times[times.Count / 2]:F2} ms, najdłużej {times[^1]:F2} ms");
         SavePng(a[2], result!, w, h);
+        return 0;
+    }
+
+    // --zdjecie wej.jpg wyj.png [--razy 2] [--rodzaj Clean] [--ostrosc 30] [--kafel 512]
+    private static int Photo(string[] a)
+    {
+        LoadedImage img = ImageFile.Load(a[1]);
+        var sw = Stopwatch.StartNew();
+        Picture r = ImageUpscaler.Run(img.Picture, int.Parse(Arg(a, "razy") ?? "2"), Enum.Parse<ImageKind>(Arg(a, "rodzaj") ?? "Clean"),
+            int.Parse(Arg(a, "ostrosc") ?? "30"), tile: int.Parse(Arg(a, "kafel") ?? "512"));
+        Console.WriteLine($"{img.Picture.W}x{img.Picture.H} -> {r.W}x{r.H}, {sw.ElapsedMilliseconds} ms, przezroczystość: {r.HasAlpha}");
+        ImageFile.Save(a[2], ImageFile.ToBitmap(r), img.Profile);
         return 0;
     }
 

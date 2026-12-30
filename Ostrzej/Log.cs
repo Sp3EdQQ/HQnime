@@ -9,6 +9,9 @@ internal static class Log
     private static readonly Lock Gate = new();
     private static bool _started;
 
+    /// <summary>Dopisuj do istniejącego dziennika: okno zdjęć może działać obok głównego programu.</summary>
+    public static void Continue() => _started = true;
+
     public static void Write(string text)
     {
         lock (Gate)
