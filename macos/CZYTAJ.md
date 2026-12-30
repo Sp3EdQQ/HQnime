@@ -1,4 +1,4 @@
-# Ostrzej na macOS
+# HQnime na macOS
 
 Wersja dla Maców z procesorem Apple (M1 i nowsze). Robi to samo co wersja na Windows, ale na Metal zamiast DirectX.
 
@@ -12,12 +12,12 @@ macOS 14 lub nowszy i procesor Apple. Do zbudowania wystarczą narzędzia wiersz
 ./macos/build.sh
 ```
 
-Powstaje `macos/build/Ostrzej.app` (około 3 MB). Program jest podpisany lokalnie, więc na innym Macu system
+Powstaje `macos/build/HQnime.app` (około 3 MB). Program jest podpisany lokalnie, więc na innym Macu system
 zablokuje pierwsze uruchomienie. Wtedy wejdź w Ustawienia systemowe › Prywatność i ochrona i kliknij „Otwórz mimo to”.
 
 ## Jak używać
 
-1. Uruchom `Ostrzej.app`. Ikona pojawia się na pasku menu.
+1. Uruchom `HQnime.app`. Ikona pojawia się na pasku menu.
 2. Zezwól na nagrywanie ekranu (Ustawienia systemowe › Prywatność i ochrona › Nagrywanie ekranu i dźwięku systemowego)
    i uruchom program ponownie. Bez tej zgody program nie widzi filmu.
 3. Włącz film na pełnym ekranie. Program rozpozna rozdzielczość i po około sekundzie zacznie wyostrzać.
@@ -43,7 +43,7 @@ Jeśli ten sam skrót ma inny program, zareagują oba: macOS o tym nie ostrzega.
 | Windows.Graphics.Capture, jedno okno | ScreenCaptureKit, cały ekran bez okien programu |
 | „Film i serial (NVIDIA RTX)” | „Film i serial (MetalFX)” |
 | Zasobnik obok zegara | Pasek menu |
-| Pliki obok programu | `~/Library/Application Support/Ostrzej` |
+| Pliki obok programu | `~/Library/Application Support/HQnime` |
 
 ## Wydajność
 
@@ -69,7 +69,7 @@ Na słabszym układzie (M1, M2) wybierz „Szybka”.
 ## Testy z wiersza poleceń
 
 ```bash
-BIN=macos/build/Ostrzej.app/Contents/MacOS/Ostrzej
+BIN=macos/build/HQnime.app/Contents/MacOS/HQnime
 $BIN --obraz wej.png wyj.png --outw 3840 --outh 2160 --srch 1080 --jakosc High --ostrosc 30
 $BIN --wykryj zrzut.png --pokaz
 $BIN --zrzut ekran.png
@@ -80,10 +80,10 @@ $BIN --zrzut ekran.png
 
 ## Pliki programu
 
-W `~/Library/Application Support/Ostrzej`:
+W `~/Library/Application Support/HQnime`:
 
-- `ustawienia.json`: ustawienia i lista programów (`Programs`), przy których Ostrzej włącza się sam.
+- `ustawienia.json`: ustawienia i lista programów (`Programs`), przy których HQnime włącza się sam.
   Wpis to nazwa programu (jak w Docku) albo jego identyfikator, na przykład `com.apple.Safari`.
 - `dziennik.txt`: co program wykrył. Przydaje się, gdy coś nie działa.
 
-Sieć neuronowa: Anime4K, © 2019–2021 bloc97, licencja MIT (`Ostrzej/Shaders/LICENSE-Anime4K.txt`).
+Sieć neuronowa: Anime4K, © 2019–2021 bloc97, licencja MIT (`HQnime/Shaders/LICENSE-Anime4K.txt`).

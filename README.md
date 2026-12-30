@@ -1,51 +1,100 @@
-# Ostrzej
+# HQnime
 
-Program na Windows i macOS, który wyostrza i powiększa anime do rozdzielczości monitora na żywo, w przeglądarce i w odtwarzaczu.
-Włączasz film na pełnym ekranie, a program sam go wykrywa.
+<a href="README.md"><img src="zrzuty/jezyk/pl-wybrany.svg" alt="Polski (wybrany)" height="34"></a> <a href="README.en.md"><img src="zrzuty/jezyk/en.svg" alt="English" height="34"></a>
 
-![Porównanie: sama przeglądarka i program Ostrzej dla filmu 1080p, 720p i 480p](porownanie.png)
+![Dwa okna programu z kadrami z anime Bleach i Naruto: po lewej stronie żółtej linii obraz rozmyty, po prawej wyostrzony](zrzuty/okno.png)
 
-Porównanie pochodzi z narysowanej klatki testowej na ekranie 2560×1440.
+Jakość tych kadrów obniżono celowo: zmniejszono je do 480p i mocno skompresowano, jak stary film z internetu. Po lewej widać tę słabą wersję, po prawej to, co zrobił z niej program. Górny kadr ma proporcje 4:3, jak w starszych anime.
 
-## Jak to działa
+Kadry pochodzą z anime „Bleach” i „Naruto Shippuden” i należą do ich właścicieli. Służą tylko do pokazania działania programu.
 
-1. Przechwytuje okno z filmem (Windows.Graphics.Capture).
-2. Rozpoznaje prawdziwą rozdzielczość filmu i cofa rozmycie, które dodała przeglądarka.
-3. Odtwarza linie i powiększa obraz siecią neuronową [Anime4K](https://github.com/bloc97/Anime4K) na karcie graficznej (Direct3D 11).
-4. Dopasowuje obraz do monitora i pokazuje go na nakładce, która przepuszcza kliknięcia.
+## Spis treści
 
-Skróty, wymagania i ograniczenia opisuje [instrukcja](Ostrzej-gotowy/CZYTAJ.md).
+- [Co robi ten program](#co-robi-ten-program)
+- [Jak zainstalować](#jak-zainstalować)
+- [Jak używać](#jak-używać)
+- [Pomoc](#pomoc)
+- [Technologia](#technologia)
 
-Na Macach z procesorem Apple te same kroki wykonują ScreenCaptureKit i Metal.
-Różnice opisuje [instrukcja dla macOS](macos/CZYTAJ.md).
+## Co robi ten program
 
-## Budowanie
+Oglądasz anime na dużym monitorze i obraz jest miękki, jakby lekko nieostry? Ten program wyostrza film na żywo, kiedy go oglądasz.
 
-### Windows
+Włączasz odcinek na pełnym ekranie w przeglądarce albo odtwarzaczu, na przykład w Chrome, Firefoksie lub VLC. Program sam zauważa film, odtwarza wyraźne linie i dopasowuje obraz do monitora. Na Windows umie też powiększyć pojedyncze zdjęcie 2 lub 4 razy.
 
-Potrzebny jest [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0). W folderze `Ostrzej`:
+Przeglądarka tylko rozciąga film na cały ekran i przez to go rozmywa. Ten program najpierw cofa to rozmycie, a dopiero potem powiększa obraz. Uczył się na anime, więc najlepiej radzi sobie z rysunkami.
+
+## Jak zainstalować
+
+1. Pobierz **HQnime.exe** z [najnowszego wydania](https://github.com/Sp3EdQQ/HQnime/releases/latest).
+2. Przenieś plik do osobnego folderu, na przykład `Dokumenty\HQnime`. Program trzyma w nim swoje ustawienia.
+3. Uruchom go. Jeśli Windows pokaże ostrzeżenie, kliknij **Więcej informacji**, a potem **Uruchom mimo to**. Pojawia się, bo program nie ma płatnego podpisu.
+
+Potrzebny jest Windows 10 lub 11 (64-bitowy) i karta graficzna z obsługą DirectX 11. Niczego więcej nie trzeba instalować.
+
+Jest też wersja na Maca z procesorem Apple i systemem macOS 14 lub nowszym. Trzeba ją na razie zbudować samemu, a [instrukcja dla macOS](macos/CZYTAJ.md) prowadzi krok po kroku.
+
+## Jak używać
+
+1. Uruchom program i poczekaj, aż pokaże **Czekam na film**. Za pierwszym razem przygotowuje się kilka sekund.
+2. Włącz film na pełnym ekranie. Obraz poprawi się sam.
+3. Naciśnij **Ctrl + Shift + F11**, żeby porównać: po lewej oryginał, po prawej wynik. Ten sam skrót kończy porównanie.
+4. Jeśli linie są za mocne, wybierz w polu **Rodzaj obrazu** opcję **Anime, łagodnie**. Do starych odcinków z ziarnem jest **Stare anime z szumem**.
+
+**Ctrl + Shift + F10** wyłącza i włącza poprawianie. Po zamknięciu okna program zostaje przy zegarze i czeka na następny film. Na Macu znajdziesz go na pasku menu, a skróty są te same.
+
+Na Windows zdjęcie powiększysz przyciskiem **Powiększ zdjęcie…**. Upuść plik w oknie, wybierz **2×** lub **4×**, przesuń żółtą linię, żeby zobaczyć różnicę, i kliknij **Zapisz…**. Oryginalny plik zostaje bez zmian, jeśli zapiszesz wynik pod inną nazwą.
+
+## Pomoc
+
+- **Film się zacina:** wybierz **Szybka** w opcji **Dokładność sieci neuronowej**.
+- **Nic się nie zmienia:** sprawdź, czy film jest na pełnym ekranie, i naciśnij **Ctrl + Shift + F10**. Tak włączysz program także w odtwarzaczu, którego sam nie rozpoznaje.
+- **Program pisze, że film jest chroniony:** niektóre serwisy, na przykład Netflix, mogą blokować dostęp do obrazu. Oglądasz wtedy oryginał.
+- **Obraz został na drugim monitorze:** wyjdź z pełnego ekranu i włącz go ponownie na właściwym monitorze.
+- **Coś nie działa:** [opisz problem](https://github.com/Sp3EdQQ/HQnime/issues) i dołącz plik `dziennik.txt` z folderu programu. Na Macu leży on w `~/Library/Application Support/HQnime`.
+- **Aktualizacja:** kliknij ikonę przy zegarze prawym przyciskiem myszy, wybierz **Zakończ HQnime** i podmień plik exe. Ustawienia zostają.
+- **Usuwanie:** odznacz **Uruchamiaj razem z Windowsem**, wybierz **Zakończ HQnime** i usuń folder programu.
+
+## Technologia
+
+Wersja na Windows jest napisana w C# na .NET 10, z oknem w WPF. Obraz z okna filmu pobiera przez Windows.Graphics.Capture, a liczy go karta graficzna przez Direct3D 11. Wersja na Maca jest napisana w Swifcie i używa ScreenCaptureKit oraz Metal. Linie odtwarzają sieci neuronowe [Anime4K](https://github.com/bloc97/Anime4K) (© 2019–2021 bloc97, [licencja MIT](HQnime/Shaders/LICENSE-Anime4K.txt)). Obie wersje korzystają z tych samych plików sieci i nie łączą się z internetem.
+
+### Najpierw cofa rozmycie, potem powiększa
+
+Zwykłe wyostrzanie działa na tym, co już widać na ekranie. Film 480p jest tam rozciągnięty do rozmiaru monitora, więc wyostrza się także rozmycie dodane przez przeglądarkę.
+
+Ten program sprawdza, z jakiej rozdzielczości i jakim filtrem rozciągnięto film. Dla każdej typowej wysokości odwraca skalowanie i powtarza je. Przy właściwej wysokości błąd spada prawie do zera. Potem odtwarza mały obraz i dopiero jego podaje sieci neuronowej.
+
+| | Zwykłe wyostrzanie | HQnime |
+|---|---|---|
+| Na czym pracuje | na obrazie już rozciągniętym | na odtworzonych pikselach filmu |
+| Rozmycie z przeglądarki | podkreśla | cofa |
+| Linie | zwiększa kontrast | odtwarza siecią neuronową |
+
+Rozdzielczość zmienia dopiero po dwóch zgodnych wynikach z rzędu, więc jedna nietypowa scena niczego nie przełącza.
+
+### Film i zdjęcie traktuje inaczej
+
+- **Film** jest zwykle miękki, więc najpierw działa sieć, która odtwarza linie, a po niej sieć, która powiększa.
+- **Wyraźne zdjęcie** po takiej kolejności wygląda na przerysowane, dlatego przechodzi tylko przez sieć powiększającą.
+- **Duże zdjęcie** jest dzielone na kawałki z zakładką. Mieści się wtedy w pamięci karty, a łączeń nie widać.
+
+Poprawiony film pojawia się na nakładce, która przepuszcza kliknięcia. Odtwarzacz działa pod nią tak jak zawsze.
+
+### Budowanie ze źródeł
+
+**Windows:** potrzebny jest [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0). W folderze `HQnime`:
 
 ```powershell
-dotnet publish -c Release --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o ../Ostrzej-gotowy
+dotnet publish -c Release --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o ../HQnime-gotowy
 ```
 
-Powstaje jeden plik `Ostrzej.exe` (około 70 MB), który działa bez instalowania .NET.
+Gotowy plik `HQnime.exe` (około 70 MB) pojawi się w `HQnime-gotowy`.
 
-### macOS (procesor Apple)
-
-Potrzebne są narzędzia wiersza poleceń Xcode (`xcode-select --install`) i macOS 14 lub nowszy:
+**macOS:** potrzebne są narzędzia Xcode (`xcode-select --install`). W głównym folderze projektu:
 
 ```bash
 ./macos/build.sh
 ```
 
-Powstaje `macos/build/Ostrzej.app`.
-
-## Znany błąd
-
-Film przerzucony na pełnym ekranie na drugi monitor o tej samej rozdzielczości zostawia nakładkę na starym monitorze.
-Pomaga wyjście z pełnego ekranu i ponowne włączenie go na nowym.
-
-## Licencje
-
-Pliki `Ostrzej/Shaders/*.glsl` pochodzą z Anime4K, © 2019–2021 bloc97, licencja MIT ([treść](Ostrzej/Shaders/LICENSE-Anime4K.txt)).
+Gotowy program `HQnime.app` pojawi się w `macos/build`.

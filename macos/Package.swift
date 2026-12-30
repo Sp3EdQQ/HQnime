@@ -2,12 +2,12 @@
 import PackageDescription
 
 let package = Package(
-    name: "Ostrzej",
+    name: "HQnime",
     platforms: [.macOS(.v14)],
     targets: [
         .executableTarget(
-            name: "Ostrzej",
-            path: "Sources/Ostrzej"
+            name: "HQnime",
+            path: "Sources/HQnime"
         ),
     ]
 )

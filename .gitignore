@@ -4,9 +4,9 @@ obj/
 *.user
 
 # Zbudowany program i pliki, które tworzy przy działaniu
-Ostrzej-gotowy/*
-!Ostrzej-gotowy/CZYTAJ.md
-!Ostrzej-gotowy/LICENSE-Anime4K.txt
+HQnime-gotowy/*
+!HQnime-gotowy/CZYTAJ.md
+!HQnime-gotowy/LICENSE-Anime4K.txt
 
 # macOS
 macos/.build/

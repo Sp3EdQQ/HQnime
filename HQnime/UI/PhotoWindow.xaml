@@ -1,0 +1,76 @@
+<Window x:Class="HQnime.UI.PhotoWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="clr-namespace:HQnime.UI"
+        Title="HQnime: zdjęcia" Width="1120" Height="740" MinWidth="720" MinHeight="620" AllowDrop="True"
+        WindowStartupLocation="CenterScreen" Icon="/ikona.ico" FontSize="14" UseLayoutRounding="True">
+    <Window.Resources>
+        <Style x:Key="Naglowek" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,20,0,6" />
+        </Style>
+        <Style x:Key="Opis" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="FontSize" Value="13" />
+        </Style>
+    </Window.Resources>
+    <Grid Margin="16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="300" />
+        </Grid.ColumnDefinitions>
+
+        <Border x:Name="Ramka" CornerRadius="8" BorderThickness="1"
+                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}">
+            <Grid>
+                <StackPanel x:Name="Pusto" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24">
+                    <TextBlock Text="Upuść tu zdjęcie" FontSize="20" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                    <TextBlock Style="{StaticResource Opis}" HorizontalAlignment="Center" TextAlignment="Center" Margin="0,4,0,0"
+                               Text="Możesz też wkleić skopiowany obraz: Ctrl + V." />
+                </StackPanel>
+                <DockPanel x:Name="Podglad" Visibility="Collapsed">
+                    <DockPanel DockPanel.Dock="Bottom" Margin="12,8">
+                        <Button x:Name="Pelny" DockPanel.Dock="Right" Content="100%" Margin="8,0,0,0" ToolTip="Jeden piksel zdjęcia na jeden piksel monitora (klawisz 1)" />
+                        <Button x:Name="Dopasuj" DockPanel.Dock="Right" Content="Całe zdjęcie" ToolTip="Klawisz 0" />
+                        <TextBlock Style="{StaticResource Opis}" VerticalAlignment="Center" Text="Przybliż kółkiem myszy, żeby zobaczyć różnicę." />
+                    </DockPanel>
+                    <ui:CompareView x:Name="Widok" AutomationProperties.Name="Porównanie zdjęcia przed i po. Strzałki przesuwają linię podziału." />
+                </DockPanel>
+            </Grid>
+        </Border>
+
+        <DockPanel Grid.Column="1" Margin="20,0,4,0" LastChildFill="False">
+            <Button x:Name="Wybierz" DockPanel.Dock="Top" HorizontalAlignment="Stretch" Content="Wybierz zdjęcie…" />
+
+            <TextBlock DockPanel.Dock="Top" Style="{StaticResource Naglowek}" Text="Powiększenie" />
+            <StackPanel x:Name="Razy" DockPanel.Dock="Top" Orientation="Horizontal">
+                <StackPanel.Resources>
+                    <Style TargetType="RadioButton" BasedOn="{StaticResource {x:Type RadioButton}}"><Setter Property="MinWidth" Value="0" /></Style>
+                </StackPanel.Resources>
+                <RadioButton GroupName="razy" Content="2×" Tag="2" Margin="0,0,24,0" />
+                <RadioButton GroupName="razy" Content="4×" Tag="4" />
+            </StackPanel>
+            <TextBlock x:Name="Rozmiar" DockPanel.Dock="Top" Style="{StaticResource Opis}" Margin="0,4,0,0" />
+
+            <TextBlock DockPanel.Dock="Top" Style="{StaticResource Naglowek}" Text="Jakie jest to zdjęcie" />
+            <ComboBox x:Name="Rodzaj" DockPanel.Dock="Top" HorizontalAlignment="Stretch" AutomationProperties.Name="Jakie jest to zdjęcie" />
+            <TextBlock x:Name="RodzajOpis" DockPanel.Dock="Top" Style="{StaticResource Opis}" Margin="0,6,0,0" MinHeight="54" />
+
+            <DockPanel DockPanel.Dock="Top" Margin="0,16,0,2">
+                <TextBlock x:Name="OstroscTekst" DockPanel.Dock="Right" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                <TextBlock FontWeight="SemiBold" Text="Dodatkowe wyostrzenie" />
+            </DockPanel>
+            <Slider x:Name="Ostrosc" DockPanel.Dock="Top" Minimum="0" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" LargeChange="10" SmallChange="5"
+                    AutomationProperties.Name="Dodatkowe wyostrzenie w procentach" />
+
+            <Button x:Name="Kopiuj" DockPanel.Dock="Bottom" HorizontalAlignment="Stretch" Margin="0,8,0,0" Content="Kopiuj do schowka" IsEnabled="False" />
+            <Button x:Name="Zapisz" DockPanel.Dock="Bottom" HorizontalAlignment="Stretch" Margin="0,12,0,0" Content="Zapisz…" IsEnabled="False"
+                    Style="{DynamicResource AccentButtonStyle}" />
+            <Button x:Name="Pokaz" DockPanel.Dock="Bottom" HorizontalAlignment="Stretch" Margin="0,8,0,0" Content="Pokaż w folderze" Visibility="Collapsed" />
+            <ProgressBar x:Name="Postep" DockPanel.Dock="Bottom" Margin="0,8,0,0" Maximum="1" Visibility="Hidden" AutomationProperties.Name="Postęp powiększania" />
+            <TextBlock x:Name="Stan" DockPanel.Dock="Bottom" Style="{StaticResource Opis}" AutomationProperties.LiveSetting="Polite" />
+        </DockPanel>
+    </Grid>
+</Window>
