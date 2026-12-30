@@ -2,9 +2,9 @@
 
 <a href="README.md"><img src="zrzuty/jezyk/pl-wybrany.svg" alt="Polski (wybrany)" height="34"></a> <a href="README.en.md"><img src="zrzuty/jezyk/en.svg" alt="English" height="34"></a>
 
-![Dwa okna programu z kadrami z anime Bleach i Naruto: po lewej stronie żółtej linii obraz rozmyty, po prawej wyostrzony](zrzuty/okno.png)
+![Kadry z anime Naruto i Bleach: po lewej stronie żółtej linii obraz z przeglądarki, po prawej z programem. Obok okno programu z trybem Anime](zrzuty/okno.png)
 
-Jakość tych kadrów obniżono celowo: zmniejszono je do 480p i mocno skompresowano, jak stary film z internetu. Po lewej widać tę słabą wersję, po prawej to, co zrobił z niej program. Górny kadr ma proporcje 4:3, jak w starszych anime.
+Tak film 1080p (FHD) wygląda na monitorze 2560×1440 (2K) w trybie **Anime**. Po lewej widać obraz rozciągnięty jak w przeglądarce, po prawej ten sam obraz z programem. Duży kadr ma proporcje 16:9, a mniejszy 4:3, jak w starszych anime. To fragmenty ekranu, a nie całe kadry.
 
 Kadry pochodzą z anime „Bleach” i „Naruto Shippuden” i należą do ich właścicieli. Służą tylko do pokazania działania programu.
 
