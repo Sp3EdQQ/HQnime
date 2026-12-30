@@ -18,7 +18,7 @@ Jakość tego obrazu obniżono celowo: zmniejszono go do 480p i mocno skompresow
 
 Oglądasz anime na dużym monitorze i obraz jest miękki, jakby lekko nieostry? Ten program wyostrza film na żywo, kiedy go oglądasz.
 
-Włączasz odcinek na pełnym ekranie w przeglądarce albo odtwarzaczu, na przykład w Chrome, Firefoksie lub VLC. Program sam zauważa film, odtwarza wyraźne linie i dopasowuje obraz do monitora. Umie też powiększyć pojedyncze zdjęcie 2 lub 4 razy.
+Włączasz odcinek na pełnym ekranie w przeglądarce albo odtwarzaczu, na przykład w Chrome, Firefoksie lub VLC. Program sam zauważa film, odtwarza wyraźne linie i dopasowuje obraz do monitora. Na Windows umie też powiększyć pojedyncze zdjęcie 2 lub 4 razy.
 
 Przeglądarka tylko rozciąga film na cały ekran i przez to go rozmywa. Ten program najpierw cofa to rozmycie, a dopiero potem powiększa obraz. Uczył się na anime, więc najlepiej radzi sobie z rysunkami.
 
@@ -30,6 +30,8 @@ Przeglądarka tylko rozciąga film na cały ekran i przez to go rozmywa. Ten pro
 
 Potrzebny jest Windows 10 lub 11 (64-bitowy) i karta graficzna z obsługą DirectX 11. Niczego więcej nie trzeba instalować.
 
+Jest też wersja na Maca z procesorem Apple i systemem macOS 14 lub nowszym. Trzeba ją na razie zbudować samemu, a [instrukcja dla macOS](macos/CZYTAJ.md) prowadzi krok po kroku.
+
 ## Jak używać
 
 1. Uruchom program i poczekaj, aż pokaże **Czekam na film**. Za pierwszym razem przygotowuje się kilka sekund.
@@ -37,9 +39,9 @@ Potrzebny jest Windows 10 lub 11 (64-bitowy) i karta graficzna z obsługą Direc
 3. Naciśnij **Ctrl + Shift + F11**, żeby porównać: po lewej oryginał, po prawej wynik. Ten sam skrót kończy porównanie.
 4. Jeśli linie są za mocne, wybierz w polu **Rodzaj obrazu** opcję **Anime, łagodnie**. Do starych odcinków z ziarnem jest **Stare anime z szumem**.
 
-**Ctrl + Shift + F10** wyłącza i włącza poprawianie. Po zamknięciu okna program zostaje przy zegarze i czeka na następny film.
+**Ctrl + Shift + F10** wyłącza i włącza poprawianie. Po zamknięciu okna program zostaje przy zegarze i czeka na następny film. Na Macu znajdziesz go na pasku menu, a skróty są te same.
 
-Zdjęcie powiększysz przyciskiem **Powiększ zdjęcie…**. Upuść plik w oknie, wybierz **2×** lub **4×**, przesuń żółtą linię, żeby zobaczyć różnicę, i kliknij **Zapisz…**. Oryginalny plik zostaje bez zmian, jeśli zapiszesz wynik pod inną nazwą.
+Na Windows zdjęcie powiększysz przyciskiem **Powiększ zdjęcie…**. Upuść plik w oknie, wybierz **2×** lub **4×**, przesuń żółtą linię, żeby zobaczyć różnicę, i kliknij **Zapisz…**. Oryginalny plik zostaje bez zmian, jeśli zapiszesz wynik pod inną nazwą.
 
 ## Pomoc
 
@@ -47,13 +49,13 @@ Zdjęcie powiększysz przyciskiem **Powiększ zdjęcie…**. Upuść plik w okni
 - **Nic się nie zmienia:** sprawdź, czy film jest na pełnym ekranie, i naciśnij **Ctrl + Shift + F10**. Tak włączysz program także w odtwarzaczu, którego sam nie rozpoznaje.
 - **Program pisze, że film jest chroniony:** niektóre serwisy, na przykład Netflix, mogą blokować dostęp do obrazu. Oglądasz wtedy oryginał.
 - **Obraz został na drugim monitorze:** wyjdź z pełnego ekranu i włącz go ponownie na właściwym monitorze.
-- **Coś nie działa:** [opisz problem](https://github.com/Sp3EdQQ/HQnime/issues) i dołącz plik `dziennik.txt` z folderu programu.
+- **Coś nie działa:** [opisz problem](https://github.com/Sp3EdQQ/HQnime/issues) i dołącz plik `dziennik.txt` z folderu programu. Na Macu leży on w `~/Library/Application Support/HQnime`.
 - **Aktualizacja:** kliknij ikonę przy zegarze prawym przyciskiem myszy, wybierz **Zakończ HQnime** i podmień plik exe. Ustawienia zostają.
 - **Usuwanie:** odznacz **Uruchamiaj razem z Windowsem**, wybierz **Zakończ HQnime** i usuń folder programu.
 
 ## Technologia
 
-Program jest napisany w C# na .NET 10, z oknem w WPF. Obraz z okna filmu pobiera przez Windows.Graphics.Capture, a liczy go karta graficzna przez Direct3D 11. Linie odtwarzają sieci neuronowe [Anime4K](https://github.com/bloc97/Anime4K) (© 2019–2021 bloc97, [licencja MIT](HQnime/Shaders/LICENSE-Anime4K.txt)). To jeden plik exe, który nie łączy się z internetem.
+Wersja na Windows jest napisana w C# na .NET 10, z oknem w WPF. Obraz z okna filmu pobiera przez Windows.Graphics.Capture, a liczy go karta graficzna przez Direct3D 11. Wersja na Maca jest napisana w Swifcie i używa ScreenCaptureKit oraz Metal. Linie odtwarzają sieci neuronowe [Anime4K](https://github.com/bloc97/Anime4K) (© 2019–2021 bloc97, [licencja MIT](HQnime/Shaders/LICENSE-Anime4K.txt)). Obie wersje korzystają z tych samych plików sieci i nie łączą się z internetem.
 
 ### Najpierw cofa rozmycie, potem powiększa
 
@@ -79,10 +81,18 @@ Poprawiony film pojawia się na nakładce, która przepuszcza kliknięcia. Odtwa
 
 ### Budowanie ze źródeł
 
-Potrzebny jest [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0). W folderze `HQnime`:
+**Windows:** potrzebny jest [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0). W folderze `HQnime`:
 
 ```powershell
 dotnet publish -c Release --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o ../HQnime-gotowy
 ```
 
 Gotowy plik `HQnime.exe` (około 70 MB) pojawi się w `HQnime-gotowy`.
+
+**macOS:** potrzebne są narzędzia Xcode (`xcode-select --install`). W głównym folderze projektu:
+
+```bash
+./macos/build.sh
+```
+
+Gotowy program `HQnime.app` pojawi się w `macos/build`.

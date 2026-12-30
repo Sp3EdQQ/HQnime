@@ -7,3 +7,8 @@ obj/
 HQnime-gotowy/*
 !HQnime-gotowy/CZYTAJ.md
 !HQnime-gotowy/LICENSE-Anime4K.txt
+
+# macOS
+macos/.build/
+macos/build/
+.DS_Store
