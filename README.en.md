@@ -2,9 +2,9 @@
 
 <a href="README.md"><img src="zrzuty/jezyk/pl.svg" alt="Polski" height="34"></a> <a href="README.en.md"><img src="zrzuty/jezyk/en-wybrany.svg" alt="English (selected)" height="34"></a>
 
-![Two app windows with frames from the anime Bleach and Naruto: blurry to the left of the yellow line, sharp to the right](zrzuty/okno.png)
+![Frames from the anime Naruto and Bleach: the browser picture to the left of the yellow line, the app to the right. Next to them, the app window with the Anime mode](zrzuty/okno.png)
 
-The quality of these frames was lowered on purpose: they were shrunk to 480p and heavily compressed, like an old video from the internet. The left side shows that poor version, the right side shows what the app made of it. The top frame is 4:3, as in older anime.
+This is how a 1080p (FHD) video looks on a 2560×1440 (2K) monitor in the **Anime** mode. The left side is stretched the way a browser does it, the right side is the same picture with the app. The large frame is 16:9 and the smaller one is 4:3, as in older anime. These are parts of the screen, not whole frames.
 
 The frames come from the anime "Bleach" and "Naruto Shippuden" and belong to their owners. They are here only to show how the app works.
 
